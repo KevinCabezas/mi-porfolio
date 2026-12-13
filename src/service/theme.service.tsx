@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ThemeContext } from "./theme.context";
 
 type Theme = "light" | "dark";
@@ -8,6 +9,7 @@ export const ThemeProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
+  const transitionTimeout = useRef<number | undefined>(undefined);
   const [theme, setTheme] = useState<Theme>(() => {
     return (
       (localStorage.getItem("theme") as Theme) ||
@@ -28,7 +30,29 @@ export const ThemeProvider = ({
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    const root = document.documentElement;
+    const nextTheme = theme === "light" ? "dark" : "light";
+    const updateTheme = () => {
+      root.classList.toggle("dark", nextTheme === "dark");
+      flushSync(() => setTheme(nextTheme));
+    };
+
+    const documentWithViewTransitions = document as Document & {
+      startViewTransition?: (callback: () => void) => unknown;
+    };
+
+    if (documentWithViewTransitions.startViewTransition) {
+      documentWithViewTransitions.startViewTransition(updateTheme);
+      return;
+    }
+
+    root.classList.add("theme-transition");
+    window.clearTimeout(transitionTimeout.current);
+    window.requestAnimationFrame(updateTheme);
+
+    transitionTimeout.current = window.setTimeout(() => {
+      root.classList.remove("theme-transition");
+    }, 300);
   };
 
   return (
