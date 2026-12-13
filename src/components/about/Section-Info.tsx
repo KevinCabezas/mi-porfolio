@@ -1,9 +1,9 @@
 import { Icon } from "@iconify/react";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 
 export default function InfoPage() {
-
+  const { t } = useTranslation();
 
   return (
     <section className="py-5 px-4 lg:px-16 2xl:px-22 ">

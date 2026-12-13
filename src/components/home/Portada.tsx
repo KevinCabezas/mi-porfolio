@@ -1,7 +1,7 @@
 // import portada from "../assets/portada.png";
 import { useTranslation } from 'react-i18next';
 
-import { useTheme } from "../../service/theme.service";
+import { useTheme } from "../../service/useTheme";
 
 export default function Portada() {
 const { t } = useTranslation();
@@ -15,7 +15,7 @@ const { t } = useTranslation();
     <section className="relative flex-1 w-full flex items-end lg:items-center transition-all duration-200 lg:py-0 pb-8 pt-40 justify-start overflow-hidden">
       <img
         src={heroImage}
-        alt="Hero background"
+        alt={t("hero_background_alt")}
         // className="absolute inset-0  w-full h-full object-cover object-center "
         className={`absolute inset-0  w-full h-full object-cover object-center ${ theme === "dark" ? "pt-[4.5px]" : "pt-0"}`}
       />

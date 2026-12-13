@@ -3,7 +3,7 @@ import type { TSecctionsSkills } from "../types/skylls";
 
 export const languajesSkills: TSecctionsSkills[] = [
   {
-    title: "Lenguajes",
+    title: "skill_languages",
     description: "",
     icon: "hugeicons:laptop-programming",
     secctions: [
@@ -46,7 +46,7 @@ export const languajesSkills: TSecctionsSkills[] = [
     ]
   },
   {
-    title: "Frameworks y Librerías",
+    title: "skill_frameworks",
     description: "",
     icon: "tabler:stack-2",
     secctions: [
@@ -110,14 +110,14 @@ export const languajesSkills: TSecctionsSkills[] = [
         color: "text-yellow-900"
       },
       {
-        title: "Autenticacion",
+    title: "skill_authentication",
         icon: "proicons:shield-keyhole",
         color: "text-orange-500"
       },
     ]
   },
   {
-    title: "Bases de Datos y servicios backend",
+    title: "skill_databases",
     description: "",
     icon: "bi:database-up",
     secctions: [
@@ -155,7 +155,7 @@ export const languajesSkills: TSecctionsSkills[] = [
     ]
   },
   {
-    title: "DevOps y Despliegue",
+    title: "skill_devops",
     description: "",
     icon: "mdi:rocket-launch-outline",
     secctions: [
@@ -178,7 +178,7 @@ export const languajesSkills: TSecctionsSkills[] = [
     ]
   },
   {
-    title: "Herrarmientas",
+    title: "skill_tools",
     description: "",
     icon: "iconoir:tools",
     secctions: [

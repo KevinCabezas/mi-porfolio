@@ -26,3 +26,6 @@ dist-ssr
 vitacora.txt
 
 .env
+
+AGENTS.md
+.agents

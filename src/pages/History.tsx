@@ -1,12 +1,14 @@
 import { Icon } from "@iconify/react";
+import { useTranslation } from "react-i18next";
 
 
 export default function Historial() {
+  const { t } = useTranslation();
   return (
     <main className="flex-1 min-h-screen dark:bg-black/90 px-4 lg:px-16 2xl:px-22 pt-24 pb-10 2xl:pb-16 duration-300 transition-all  2xl:pt-34">
       <div className="mb-6 2xl:mb-8 ">
-        <h2 className="text-2xl 2xl:text-4xl font-semibold  dark:text-gray-200 text-gray-900">Historial Laboral</h2>
-        <p className="text-gray-500 dark:text-gray-400 text-sm 2xl:text-xl mt-1 2xl:mt-2">Experiencia profesional y trayectoria</p>
+        <h2 className="text-2xl 2xl:text-4xl font-semibold  dark:text-gray-200 text-gray-900">{t("history_title")}</h2>
+        <p className="text-gray-500 dark:text-gray-400 text-sm 2xl:text-xl mt-1 2xl:mt-2">{t("history_subtitle")}</p>
       </div>
       <div className="w-full">
 
@@ -16,16 +18,16 @@ export default function Historial() {
               <Icon icon={"ri-briefcase-line"} className=" text-sky-600 text-base"></Icon>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">2025 - Actualidad</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">2025 - {t("present")}</span>
               {/* <span className="text-xs dark:bg-white/10 bg-sky-50 dark:text-gray-200 text-gray-600 px-2 py-0.5 rounded-full font-medium w-fit">Experiencia Técnica</span> */}
             </div>
           </div>
           <div className="flex-1 flex flex-col gap-2">
             <div>
-              <h3 className="text-sm font-bold dark:text-gray-200 text-gray-900">Desarrollador Full Stack Junior</h3>
-              <p className="text-sky-600 dark:text-sky-400 font-medium text-sm">Experiencia Técnica</p>
+              <h3 className="text-sm font-bold dark:text-gray-200 text-gray-900">{t("job_title")}</h3>
+              <p className="text-sky-600 dark:text-sky-400 font-medium text-sm">{t("technical_experience")}</p>
             </div>
-            <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Desarrollo y mantenimiento de aplicaciones web con React y Node.js. <br />Maquetación y desarrollo de interfaces web responsivas</p>
+            <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">{t("history_description")}</p>
           </div>
         </div>
       </div>

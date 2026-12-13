@@ -1,9 +1,10 @@
 // import { Icon } from "@iconify/react";
 import CardContact from "./Card-Contact";
 import { listCardContact } from "../../data/contact";
+import { useTranslation } from "react-i18next";
 
 export default function SectionContact() {
-
+  const { t } = useTranslation();
   const data = listCardContact;
   return (
 
@@ -11,8 +12,8 @@ export default function SectionContact() {
       <div className=" w-full bg-white transition-all duration-200 dark:bg-black/10 border dark:border-gray-200/20 border-gray-200 rounded-xl p-3 lg:p-5 flex flex-col gap-4">
         <div>
 
-          <h3 className="text-sm font-bold text-gray-900 dark:text-gray-200 mb-1">¡Hablemos!</h3>
-          <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Estoy disponible para proyectos freelance, colaboraciones o nuevas  oportunidades laborales. No dudes en escribirme.</p>
+          <h3 className="text-sm font-bold text-gray-900 dark:text-gray-200 mb-1">{t("contact_heading")}</h3>
+          <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">{t("contact_description")}</p>
         </div>
       </div>
       <div className="grid lg:grid-cols-4 lg:gap-5 gap-3 grid-cols-1 ">
@@ -20,9 +21,9 @@ export default function SectionContact() {
           <CardContact
             key={i}
             title={e.title}
-            description={e.description}
+            description={t(e.description)}
             icon={e.icon}
-            btn={e.btn}
+            btn={t(e.btn)}
             copi={e.copi}
             link={e.link}
           />

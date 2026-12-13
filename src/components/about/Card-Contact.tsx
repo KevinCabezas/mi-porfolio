@@ -1,9 +1,10 @@
 import { Icon } from "@iconify/react";
 import type { TContact } from "../../types/about";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function CardContact({ title, description, icon, btn, link, copi }: TContact) {
-
+  const { t } = useTranslation();
 
   const [copied, setCopied] = useState(false);
 
@@ -59,7 +60,7 @@ export default function CardContact({ title, description, icon, btn, link, copi 
           onClick={handleCopy}
           className="h-6 w-15 group  flex items-center justify-center dark:hover:text-gray-700 dark:text-gray-200 dark:bg-black/10 bg-gray-200 dark:border dark:border-gray-200/20 hover:bg-gray-200 text-gray-600  rounded-full transition-colors"
         >
-          {copied ? (<Icon icon="mdi:check"  className="dark:text-white text-gray-700 group-hover:text-gray-900 text-lg" />) : (<>Copiar</>)}
+          {copied ? (<Icon icon="mdi:check" aria-label={t("copied")} className="dark:text-white text-gray-700 group-hover:text-gray-900 text-lg" />) : (<>{t("copy")}</>)}
         </button>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { Icon } from "@iconify/react";
 import { Link, useLocation, NavLink } from "react-router-dom";
-import { useTheme } from "../service/theme.service";
+import { useTheme } from "../service/useTheme";
 import { useState, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
 import { sections } from "../data/sections";
@@ -226,4 +226,4 @@ export default function Navbar() {
     </header>
   );
 
-} 
+}

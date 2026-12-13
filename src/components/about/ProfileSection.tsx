@@ -1,15 +1,16 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@iconify/react";
 
 
 export default function ProfileSection() {
+  const { t } = useTranslation();
 
   return (
     <div className="pt-16">
       {/* Portada */}
       <div className="relative w-full h-65  md:h-90 bg-gray-300 overflow-hidden">
         <img
-          alt="Portada"
+          alt={t("cover_image_alt")}
           className="w-full h-full object-cover object-center"
           src="https://shxmmbwfmloumeouxyhm.supabase.co/storage/v1/object/public/portfolio/home/portada.webp"
         />

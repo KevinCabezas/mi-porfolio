@@ -16,7 +16,7 @@ return (
     <main className="bg-white dark:bg-black/90 py-4 lg:py-8 2xl:py-12 shrink-0 px-4 2xl:px-22 lg:px-16 transition-all duration-200">
       <section>
         <h2 className="text-sm 2xl:text-lg font-semibold text-gray-400 uppercase  tracking-widest mb-5">
-          Explorar
+          {t("home_explore")}
         </h2>
 
         <div className="w-full grid grid-cols-2 grid-rows-3 lg:grid-cols-3 lg:grid-rows-2 gap-2.5  lg:gap-5 2xl:gap-7">

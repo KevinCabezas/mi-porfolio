@@ -3,10 +3,11 @@ import type { TComment } from "../../types/about";
 import { getAllComents } from "../../service/about.service";
 import FormComentario from "./Form-Comentario";
 import { Icon } from "@iconify/react";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 
 export default function CommentsPage() {
+  const { t } = useTranslation();
   const [commets, setComments] = useState<TComment[]>([]);
 
   const loadComments = async () => {
@@ -19,7 +20,17 @@ export default function CommentsPage() {
   };
 
   useEffect(() => {
-    loadComments();
+    let isMounted = true;
+
+    getAllComents()
+      .then((data) => {
+        if (isMounted) setComments(data);
+      })
+      .catch((err) => console.error(err));
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return (

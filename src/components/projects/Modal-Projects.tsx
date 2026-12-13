@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react"
 import { useEffect, useState } from "react";
 import { getDetailProject } from "../../service/projects.service";
 import type { TDetailsProject } from "../../types/projects";
+import { useTranslation } from "react-i18next";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
@@ -16,6 +17,7 @@ type Props = {
   onClose: () => void;
 }
 export default function ModalProject({ onClose, id }: Props) {
+  const { t } = useTranslation();
 
   const [dataProject, setDataProject] = useState<TDetailsProject | null>(null);
   const [loading, setLoading] = useState(true);
@@ -47,7 +49,7 @@ export default function ModalProject({ onClose, id }: Props) {
       {/* {loading &&
         <div className="flex flex-col h-full items-center bg-amber-30 text-gray-600 dark:text-gray-300 justify-center">
           <Icon icon={"ph:spinner-bold"} className="fa-solid fa-spinner animate-spin text-3xl  [animation-duration:1.5s]"></Icon>
-          <span className="font-semibold">Cargando</span>
+          <span className="font-semibold">{t("loading")}</span>
         </div>
       } */}
       {!loading &&
@@ -99,7 +101,7 @@ export default function ModalProject({ onClose, id }: Props) {
           </div> */}
             <div className="space-y-2">
               <h3 className="text-sm 2xl:text-lg lg:text-base font-semibold text-gray-700 dark:text-gray-400 ">
-                DESCRIPCIÓN
+                {t("project_description_title")}
               </h3>
               <p className="text-sm 2xl:text-lg lg:text-base text-gray-600 dark:text-gray-200">
                 {dataProject?.description_details}
@@ -107,7 +109,7 @@ export default function ModalProject({ onClose, id }: Props) {
             </div>
             <div className="space-y-3">
               <h3 className="text-sm 2xl:text-lg lg:text-base font-semibold text-gray-700 dark:text-gray-400">
-                STACK TECNOLÓGICO
+                {t("project_stack_title")}
               </h3>
 
               <div className="flex flex-wrap gap-2">
@@ -128,13 +130,13 @@ export default function ModalProject({ onClose, id }: Props) {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-4 py-2.5 bg-gray-900 hover:bg-gray-700 text-white dark:bg-white dark:text-gray-900 text-sm font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap">
                 <Icon icon={"ri-github-fill"} className="text-base 2xl:text-lg" />
-                <span className="2xl:text-lg">Ver repositorio</span>
+                <span className="2xl:text-lg">{t("view_repository")}</span>
               </a>
               {dataProject?.link === null &&
                 <div
                   className="flex items-center gap-2 px-4 py-2.5 dark:bg-white/10 dark:text-gray-200 bg-gray-100 text-gray-400 text-sm font-medium rounded-full whitespace-nowrap">
                   <Icon icon={"ri-eye-off-line"} className="text-base" />
-                  <span>Sin demo pública</span>
+                  <span>{t("no_public_demo")}</span>
                 </div>
               }
               {dataProject?.link !== null &&
@@ -144,7 +146,7 @@ export default function ModalProject({ onClose, id }: Props) {
                   href={dataProject?.link}
                   className="flex items-center gap-2 px-4 py-2.5 bg-sky-500 hover:bg-sky-600 text-white text-sm font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap">
                   <Icon icon={"ri-external-link-line"} className="text-base 2xl:text-lg" />
-                  <span className="2xl:text-lg">Ver proyecto en vivo</span>
+                  <span className="2xl:text-lg">{t("view_live_project")}</span>
                 </a>
               }
             </div>
