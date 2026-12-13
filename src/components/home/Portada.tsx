@@ -30,7 +30,7 @@ const { t } = useTranslation();
         </p> */}
 
         <h1 className="text-4xl md:text-5xl 2xl:text-7xl font-normal text-sky-300 lg:text-white tracking-tight leading-tight">
-          Kevin Cabezas Laura
+          Kevin Cabezas 
         </h1>
 
         <p className="lg:text-sky-300 text-white text-base lg:text-lg 2xl:text-2xl font-light ">
